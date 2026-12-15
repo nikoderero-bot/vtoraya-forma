@@ -20,7 +20,7 @@ const productPoses = {
   fold: [
     {azimuth: .38, elev: .16, distance: 6.85, x: 0, y: 1.18, z: 0, twist: 1, glow: 1},
     {azimuth: -.07, elev: .14, distance: 6.8, x: 0, y: 1.25, z: 0, twist: 0, glow: .65},
-    {azimuth: -.45, elev: .11, distance: 7.34, x: 0, y: 1.23, z: 0, twist: 1, glow: 1.15}
+    {azimuth: -.45, elev: .11, distance: 7.34, x: 0, y: 1.23, z: 0, twist: 1, glow: .23}
   ]
 };
 const material = (color, options = {}) => new T.MeshStandardMaterial({color, roughness: .57, ...options});

@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#172720">
 <meta name="description" content="Орбита, Складка и Пульс сети — три проекта о повторном использовании материалов. Борисов Н. Е., 2-МГЗ-50.">
 <title>Вторая форма — проектный каталог</title>
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="site.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script type="module" src="site.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#projects">К проектам</a>
@@ -41,18 +41,36 @@
       <div><p class="eyebrow">Эко-подход</p><h2 id="orbit-title">Орбита</h2></div>
       <div><p>Недельный органайзер для людей 65–80 лет. Семь выдвижных кассет хранят небольшие заводские блистеры, а поворотный указатель отмечает день.</p><p class="spec">Ø250 × 65 мм <span>·</span> 7 сменных кассет</p></div>
     </header>
-    <div class="feature reveal" data-feature>
-      <figure><div class="scene" data-scene="orbit"><img class="scene-still" data-photo src="media/0-0.webp" alt="Органайзер с закрытыми кассетами" loading="lazy"><canvas class="scene-canvas" aria-hidden="true"></canvas></div><figcaption aria-live="polite" data-caption>Общий вид и поворотный указатель</figcaption></figure>
-      <div class="states" aria-label="Ракурсы Орбиты">
-        <button type="button" aria-pressed="true" data-view="0-0" data-label="Общий вид и поворотный указатель">Общий вид</button>
-        <button type="button" aria-pressed="false" data-view="0-1" data-label="Кассета выдвигается из корпуса, открывая доступ к блистеру">Кассета</button>
-        <button type="button" aria-pressed="false" data-view="0-3" data-label="Кассету можно взять за широкую выемку">В использовании</button>
-      </div>
+    <div class="exhibit reveal">
+      <figure class="exhibit-main">
+        <img src="media/0-0.webp" width="879" height="435" alt="Орбита, общий вид круглого недельного органайзера" loading="lazy">
+        <figcaption>Орбита · общий вид</figcaption>
+      </figure>
+      <figure class="exhibit-side">
+        <img src="media/0-3.webp" width="879" height="436" alt="Органайзер на столе, пользователь берёт кассету" loading="lazy">
+        <figcaption>На столе, в повседневном использовании</figcaption>
+      </figure>
     </div>
     <div class="details reveal">
       <div><h3>Один корпус на каждый день</h3><p>Ящики выдвигаются за широкую выемку. Кассету можно заменить отдельно, а метки дней остаются на верхней панели.</p><p class="ref-links"><a href="https://us.tabtime.com/products/tabtime-4" target="_blank" rel="noopener">TabTime 4</a><a href="https://www.pivotell.co.uk/downloads/Pivotell-Advance-Instruction-Book.pdf" target="_blank" rel="noopener">Pivotell Advance</a></p></div>
       <button class="zoom" type="button" data-zoom="s0" data-label="Орбита · поисковые эскизы"><img src="media/s0.webp" alt="Поисковые эскизы Орбиты" loading="lazy"><span>Эскизы</span></button>
     </div>
+    <div class="demonstration reveal">
+      <header class="demo-intro">
+        <p class="eyebrow">Интерактивная демонстрация</p>
+        <h3>Движение кассеты</h3>
+        <p>Посмотрите, как кассета выходит из корпуса и открывает доступ к блистеру.</p>
+      </header>
+      <div class="feature" data-feature>
+        <figure><div class="scene" data-scene="orbit"><img class="scene-still" data-photo src="media/0-0.webp" alt="Органайзер с закрытыми кассетами" loading="lazy"><canvas class="scene-canvas" aria-hidden="true"></canvas></div><figcaption aria-live="polite" data-caption>Общий вид и поворотный указатель</figcaption></figure>
+        <div class="states" aria-label="Ракурсы Орбиты">
+          <button type="button" aria-pressed="true" data-view="0-0" data-label="Общий вид и поворотный указатель">Общий вид</button>
+          <button type="button" aria-pressed="false" data-view="0-1" data-label="Кассета выдвигается из корпуса, открывая доступ к блистеру">Кассета</button>
+          <button type="button" aria-pressed="false" data-view="0-3" data-label="Кассета выдвинута на полный ход, виден захват">Полный ход</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 <section class="project fold" id="skladka" aria-labelledby="fold-title">
@@ -61,18 +79,36 @@
       <div><p class="eyebrow">Domestic recycling</p><h2 id="fold-title">Складка</h2></div>
       <div><p>Настольный светильник из двух молочных бутылок. Поворот крышки изгибает наружные ленты, а внутренний цилиндр рассеивает свет.</p><p class="spec">Ø130 × 245 мм <span>·</span> 2 бутылки HDPE</p></div>
     </header>
-    <div class="feature reveal" data-feature>
-      <figure><div class="scene" data-scene="fold"><img class="scene-still" data-photo src="media/1-0.webp" alt="Светильник в скрученном положении" loading="lazy"><canvas class="scene-canvas" aria-hidden="true"></canvas></div><figcaption aria-live="polite" data-caption>Скрученное положение плафона</figcaption></figure>
-      <div class="states" aria-label="Ракурсы Складки">
-        <button type="button" aria-pressed="true" data-view="1-0" data-label="Скрученное положение плафона">Спираль</button>
-        <button type="button" aria-pressed="false" data-view="1-1" data-label="Прямое положение наружных лент">Прямые ленты</button>
-        <button type="button" aria-pressed="false" data-view="1-3" data-label="Тёплый свет в интерьере">В интерьере</button>
-      </div>
+    <div class="exhibit reveal">
+      <figure class="exhibit-main">
+        <img src="media/1-0.webp" width="648" height="591" alt="Складка, настольный светильник с лентами плафона в спирали" loading="lazy">
+        <figcaption>Складка · скульптурный плафон</figcaption>
+      </figure>
+      <figure class="exhibit-side">
+        <img src="media/1-3.webp" width="648" height="592" alt="Светильник Складка в жилом интерьере" loading="lazy">
+        <figcaption>Тёплый свет в интерьере</figcaption>
+      </figure>
     </div>
     <div class="details reveal">
       <div><h3>Рисунок света меняет форма</h3><p>При повороте крышки штифт идёт по винтовому пазу. Верхнее кольцо опускается, а ленты меняют положение. LED-модуль снимается отдельно.</p><p class="ref-links"><a href="https://www.petlamp.org/shop/the_collection" target="_blank" rel="noopener">PET Lamp</a><a href="https://www.leklint.com/products/le-klint-36" target="_blank" rel="noopener">Le Klint 36</a></p></div>
       <button class="zoom" type="button" data-zoom="s1" data-label="Складка · поисковые эскизы"><img src="media/s1.webp" alt="Поисковые эскизы Складки" loading="lazy"><span>Эскизы</span></button>
     </div>
+    <div class="demonstration reveal">
+      <header class="demo-intro">
+        <p class="eyebrow">Интерактивная демонстрация</p>
+        <h3>Поворот плафона</h3>
+        <p>Переключите форму лент и посмотрите, как меняется свечение.</p>
+      </header>
+      <div class="feature" data-feature>
+        <figure><div class="scene" data-scene="fold"><img class="scene-still" data-photo src="media/1-0.webp" alt="Светильник в скрученном положении" loading="lazy"><canvas class="scene-canvas" aria-hidden="true"></canvas></div><figcaption aria-live="polite" data-caption>Скрученное положение плафона</figcaption></figure>
+        <div class="states" aria-label="Ракурсы Складки">
+          <button type="button" aria-pressed="true" data-view="1-0" data-label="Скрученное положение плафона">Спираль</button>
+          <button type="button" aria-pressed="false" data-view="1-1" data-label="Прямое положение наружных лент">Прямые ленты</button>
+          <button type="button" aria-pressed="false" data-view="1-3" data-label="Спиральный плафон с приглушённым светом">Приглушить свет</button>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 <section class="project pulse" id="pulse" aria-labelledby="pulse-title">
@@ -81,22 +117,42 @@
       <div><p class="eyebrow">Art recycling</p><h2 id="pulse-title">Пульс сети</h2></div>
       <div><p>Сердце из списанных Ethernet-патч-кордов. Кабельные «сосуды» уходят в лотки и сходятся у патч-панелей. Световой импульс изображает движение трафика.</p><p class="spec">≈ 3,2 м <span>·</span> выставочная инсталляция</p></div>
     </header>
-    <div class="feature reveal" data-feature>
-      <figure><div class="scene" data-scene="pulse"><img class="scene-still" data-photo src="media/pulse-hero.webp" alt="Сердце из патч-кордов рядом со зрителем" loading="lazy"><canvas class="scene-canvas" aria-hidden="true"></canvas></div><figcaption aria-live="polite" data-caption>Выставочный вид и масштаб инсталляции</figcaption></figure>
-      <div class="states" aria-label="Ракурсы Пульса сети">
-        <button type="button" aria-pressed="true" data-view="pulse-hero" data-label="Выставочный вид и масштаб инсталляции">Общий вид</button>
-        <button type="button" aria-pressed="false" data-view="pulse-side" data-label="Камера приближается к кабельному лотку в верхней части сцены">Трассы</button>
-        <button type="button" aria-pressed="false" data-view="pulse-detail" data-label="Патч-корды в сетчатом кабельном лотке">Фактура</button>
-      </div>
+    <div class="exhibit reveal">
+      <figure class="exhibit-main">
+        <img src="media/pulse-hero.webp" width="1084" height="941" alt="Инсталляция Пульс сети в зале рядом со зрителем" loading="lazy">
+        <figcaption>Пульс сети · общий вид инсталляции</figcaption>
+      </figure>
+      <figure class="exhibit-side">
+        <img src="media/pulse-route-hd.webp" width="1536" height="1024" alt="Кабельная трасса сверху соединяет скульптуру со стойкой" loading="lazy">
+        <figcaption>Трасса от сердца к стойке</figcaption>
+      </figure>
     </div>
     <div class="details reveal">
       <div><h3>От удара к отклику</h3><p>Два удара света появляются внутри сердца. Импульс расходится вдоль трасс, а индикаторы у патч-панелей откликаются и затихают.</p>
-        <button type="button" class="play" id="play-pulse">Показать световой цикл</button>
-        <div class="signal" id="signal" aria-label="Схема светового цикла"><span></span><i></i><i></i><i></i><i></i><span></span></div>
-        <p class="pulse-status" id="pulse-status" aria-live="polite">Удар → импульс → отклик</p>
       </div>
       <button class="zoom" type="button" data-zoom="pulse-sketch" data-label="Пульс сети · поисковые эскизы"><img src="media/pulse-sketch.webp" alt="Поисковые эскизы Пульса сети" loading="lazy"><span>Эскизы</span></button>
     </div>
+    <div class="demonstration reveal">
+      <header class="demo-intro">
+        <p class="eyebrow">Интерактивная демонстрация</p>
+        <h3>Маршрут сигнала</h3>
+        <p>От общего вида к кабельному лотку и крупному плану патч-кордов.</p>
+      </header>
+      <div class="feature" data-feature>
+        <figure><div class="scene" data-scene="pulse"><img class="scene-still" data-photo src="media/pulse-hero.webp" alt="Сердце из патч-кордов рядом со зрителем" loading="lazy"><canvas class="scene-canvas" aria-hidden="true"></canvas></div><figcaption aria-live="polite" data-caption>Выставочный вид и масштаб инсталляции</figcaption></figure>
+        <div class="states" aria-label="Ракурсы Пульса сети">
+          <button type="button" aria-pressed="true" data-view="pulse-hero" data-label="Выставочный вид и масштаб инсталляции">Общий вид</button>
+          <button type="button" aria-pressed="false" data-view="pulse-route-hd" data-label="Кабельная трасса крупным планом">Трассы</button>
+          <button type="button" aria-pressed="false" data-view="pulse-texture-hd" data-label="Патч-корды в сетчатом кабельном лотке">Фактура</button>
+        </div>
+      </div>
+        <div class="signal-demo">
+          <button type="button" class="play" id="play-pulse">Показать световой цикл</button>
+        <div class="signal" id="signal" aria-label="Схема светового цикла"><span></span><i></i><i></i><i></i><i></i><span></span></div>
+        <p class="pulse-status" id="pulse-status" aria-live="polite">Удар → импульс → отклик</p>
+        </div>
+    </div>
+
   </div>
 </section>
 </main>

@@ -62,21 +62,7 @@ for (const feature of document.querySelectorAll('[data-feature]')) {
         return;
       }
       frame.classList.remove('show-still');
-      if (index === 2) {
-        const shot = new Image();
-        shot.src = 'media/' + button.dataset.view + '.webp';
-        const ready = shot.decode().catch(() => {});
-        engine.change(index,async () => {
-          await ready;
-          if (request !== revision) return;
-          image.src = shot.src;
-          if (frame.dataset.scene === 'fold') frame.style.setProperty('--shot', 'url("' + shot.src + '")');
-          image.alt = button.dataset.label;
-          frame.classList.add('show-still');
-        });
-      } else {
-        engine.change(index);
-      }
+      engine.change(index);
     });
   });
 }
