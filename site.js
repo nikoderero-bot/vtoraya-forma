@@ -95,3 +95,48 @@ pulse.addEventListener('click', () => {
     pulseStatus.textContent = 'Удар → импульс → отклик';
   }, reducedMotion.matches ? 1000 : 2680);
 });
+
+for (const gallery of document.querySelectorAll('[data-gallery]')) {
+  const track=gallery.querySelector('[data-track]');
+  const back=gallery.querySelector('[data-prev]');
+  const forward=gallery.querySelector('[data-next]');
+  const count=gallery.querySelector('output');
+  const items=Array.from(track.children);
+  const position=(item)=>item.offsetLeft-items[0].offsetLeft;
+  function current(){
+    return items.reduce((best,item,index)=>Math.abs(position(item)-track.scrollLeft) < Math.abs(position(items[best])-track.scrollLeft) ? index : best,0);
+  }
+  function refresh(){
+    const left=track.scrollLeft, right=left+track.clientWidth;
+    const first=items.findIndex(item=>position(item)+item.offsetWidth>left+8);
+    const visible=items.reduce((last,item,i)=>position(item)+8<right?i:last,first);
+    const label=first===visible?String(first+1):`${first+1}–${visible+1}`;
+    const next=`${label} / ${items.length}`;
+    if(count.value!==next)count.value=next;
+    back.disabled=left<=2;
+    forward.disabled=right>=track.scrollWidth-2;
+  }
+  function step(direction){
+    const next=Math.max(0,Math.min(items.length-1,current()+direction));
+    track.scrollTo({left:position(items[next]),behavior:reducedMotion.matches?'instant':'smooth'});
+  }
+  back.addEventListener('click',()=>step(-1));
+  forward.addEventListener('click',()=>step(1));
+  track.addEventListener('scroll',refresh,{passive:true});
+  new ResizeObserver(refresh).observe(track);
+  refresh();
+}
+const sections=[...document.querySelectorAll('main>.project')];
+const links=[...document.querySelectorAll('.nav-links a')];
+if('IntersectionObserver' in window){
+  const readNav=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      links.forEach(link=>{
+        if(link.hash==='#'+entry.target.id)link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+  },{rootMargin:'-20% 0px -65% 0px'});
+  sections.forEach(section=>readNav.observe(section));
+}

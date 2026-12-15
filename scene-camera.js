@@ -13,32 +13,26 @@ const preload=shot=>{
 };
 
 export async function mountCamera(frame,reducedMotion) {
-  // A dedicated still for each shot keeps detail sharp at the end of the move.
   const plates=shots.map(shot=>({...shot}));
   const loaded=plates.map(shot=>preload(shot).then(()=>true,()=>false));
   if(!await loaded[0])throw Error('View unavailable');
   const canvas=frame.querySelector('canvas');
   const g=canvas.getContext('2d',{alpha:false});
   if(!g)throw Error('Canvas unavailable');
-  let layers=[{opacity:1,zoom:1,offset:0},{opacity:0,zoom:1.04,offset:1},{opacity:0,zoom:1.04,offset:1}];
-  let running=0, revision=0, w=0,h=0,dpr=1;
+  let active=0, exposure=1, scale=1, running=0, revision=0, w=0,h=0,dpr=1;
   function paint() {
     if(!w||!h)return;
+    const {image,x,y}=plates[active];
+    if(!image.naturalWidth)return;
+    const fit=Math.max(w/image.naturalWidth,h/image.naturalHeight)*scale;
+    const dw=image.naturalWidth*fit,dh=image.naturalHeight*fit;
+    const ox=clamp(w/2-x*dw,w-dw,0);
+    const oy=clamp(h/2-y*dh,h-dh,0);
     g.setTransform(dpr,0,0,dpr,0,0);
     g.globalAlpha=1;
     g.fillStyle='#192224';g.fillRect(0,0,w,h);
-    let sum=0;
-    for(let i=0;i<plates.length;i++){
-      const layer=layers[i], {image,x,y}=plates[i];
-      if(layer.opacity<.001||!image.naturalWidth)continue;
-      const scale=Math.max(w/image.naturalWidth,h/image.naturalHeight)*layer.zoom;
-      const dw=image.naturalWidth*scale, dh=image.naturalHeight*scale;
-      const ox=clamp(w/2-x*dw+layer.offset*w*.018,w-dw,0);
-      const oy=clamp(h/2-y*dh,h-dh,0);
-      sum+=layer.opacity;
-      g.globalAlpha=layer.opacity/sum;
-      g.drawImage(image,ox,oy,dw,dh);
-    }
+    g.globalAlpha=exposure;
+    g.drawImage(image,ox,oy,dw,dh);
     g.globalAlpha=1;
   }
   const resize=()=>{
@@ -54,17 +48,19 @@ export async function mountCamera(frame,reducedMotion) {
     const request=++revision;
     if(!await loaded[index]||request!==revision)return;
     cancelAnimationFrame(running);
-    const previous=layers.map((layer,i)=>layer.opacity>.001?{...layer}:{...layer,zoom:1.045,offset:1});
-    const target=layers.map((_,i)=>({opacity:i===index?1:0,zoom:i===index?1:1.06,offset:i===index?0:-1}));
-    if(reducedMotion.matches){layers=target;paint();done();return;}
-    const start=performance.now(),duration=1350;
+    if(reducedMotion.matches){active=index;exposure=1;scale=1;paint();done();return;}
+    const source=active,fromExposure=exposure,fromScale=scale;
+    const start=performance.now(),duration=820,cut=.44;
     function travel(time){
-      const t=Math.min(1,(time-start)/duration), e=ease(t);
-      layers=previous.map((plate,i)=>{
-        const next={};
-        for(const key of Object.keys(plate))next[key]=plate[key]+(target[i][key]-plate[key])*e;
-        return next;
-      });
+      const t=Math.min(1,(time-start)/duration);
+      if(t<cut){
+        const e=ease(t/cut);
+        active=source; exposure=fromExposure*(1-e);
+        scale=fromScale+(1.025-fromScale)*e;
+      }else{
+        const e=ease((t-cut)/(1-cut));
+        active=index;exposure=e;scale=1.018-.018*e;
+      }
       paint();
       if(t<1)running=requestAnimationFrame(travel);else done();
     }
