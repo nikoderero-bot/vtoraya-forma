@@ -197,13 +197,13 @@ dialog p {margin:.65rem 2rem 0 0}
 .approach-meta {display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem;margin-top:clamp(1rem,2.5vw,2rem);padding-top:.75rem;border-top:1px solid #24362433}
 .approach-source,.approach-link {color:var(--detail);font-size:.87rem}
 .approach-link {font-weight:650}
-.project-analogues {margin-top:clamp(3.2rem,7vw,7.3rem);padding-top:clamp(1.35rem,3vw,2.7rem);border-top:1px solid var(--line)}
-.project-analogues h3 {font-size:clamp(2.1rem,4vw,4.35rem);margin-bottom:1.25rem}
+.project-analogues {margin-bottom:clamp(3.8rem,8vw,8rem);padding-bottom:clamp(1.4rem,3vw,2.7rem);border-bottom:1px solid var(--line)}
+.project-analogues h2 {font-size:clamp(2.1rem,4vw,4.35rem);margin-bottom:1.25rem}
 .analogue-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.65rem)}
 .analogue-card {display:flex;flex-direction:column;background:var(--surface);min-width:0}
 .analogue-card img {width:100%;height:clamp(9rem,20vw,18rem);object-fit:contain;background:#f9f8f3}
 .analogue-card>div {display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:clamp(.8rem,2vw,1.6rem)}
-.analogue-card h4 {margin:0 0 .55rem;font:400 clamp(1.4rem,2.4vw,2.2rem)/1.15 var(--serif)}
+.analogue-card h3 {margin:0 0 .55rem;font:400 clamp(1.4rem,2.4vw,2.2rem)/1.15 var(--serif)}
 .analogue-card p {margin-bottom:.75rem;max-width:36rem;color:var(--muted)}
 .analogue-card a {margin-top:auto;color:var(--accent);font-size:.82rem}
 .prototype-note summary {display:flex;align-items:center;gap:.75rem;min-height:44px;padding:.55rem 0;list-style:none;cursor:pointer;font-weight:650}
