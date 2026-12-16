@@ -146,7 +146,7 @@ figcaption {font-size:.84rem;color:var(--muted);margin-top:.7rem;line-height:1.3
 .pulse-status {font-size:.86rem;color:var(--muted)}
 @keyframes relay {0%,100%{background:#455e57}25%{background:#ffc992;box-shadow:0 0 18px #ffa861}}
 @keyframes heartbeat {0%,37%,100%{background:#846357}20%,62%{background:#f18067;box-shadow:0 0 19px #e97157}}
-footer {background:var(--dark);color:#eeeede}
+.site-footer {background:var(--dark);color:#eeeede}
 .foot {display:flex;justify-content:space-between;align-items:start;gap:2rem;padding:2.9rem 0}
 .foot strong {font:400 1.85rem var(--serif)}
 .foot p {font-size:.86rem;color:#b9c9b9;margin-top:.35rem}
@@ -194,7 +194,7 @@ dialog p {margin:.65rem 2rem 0 0}
 .approach-prose {max-width:68rem;margin-top:clamp(1.05rem,2.4vw,2.15rem);font-size:clamp(1.03rem,1.55vw,1.34rem);line-height:1.55}
 .approach-prose p+p {margin-top:1.08em}
 .approach-prose strong {font-weight:650;color:var(--detail)}
-.approach-meta {display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem;margin-top:clamp(1rem,2.5vw,2rem);padding-top:.7rem;border-top:1px solid #2436242b}
+.approach-meta {display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:.45rem 1rem;margin-top:clamp(1rem,2.5vw,2rem);padding-top:.75rem;border-top:1px solid #24362433}
 .approach-source,.approach-link {color:var(--detail);font-size:.87rem}
 .approach-link {font-weight:650}
 .project-analogues {margin-top:clamp(3.2rem,7vw,7.3rem);padding-top:clamp(1.35rem,3vw,2.7rem);border-top:1px solid var(--line)}
